@@ -1,0 +1,2660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meal Plan 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding-bottom: 80px;
+        }
+
+        .header {
+            background: #2c3e50;
+            color: white;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .week-selector {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            padding: 0.5rem 0;
+        }
+
+        .week-btn {
+            background: #34495e;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            white-space: nowrap;
+            font-size: 0.9rem;
+        }
+
+        .week-btn.active {
+            background: #3498db;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            background: white;
+            padding: 0.5rem;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: #ecf0f1;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .tab-btn.active {
+            background: #3498db;
+            color: white;
+        }
+
+        .content-section {
+            display: none;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            color: #34495e;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        h4 {
+            color: #7f8c8d;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        /* Calendar Layout for Meals */
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .day-column {
+            background: #f8f9fa;
+            border-radius: 4px;
+            padding: 0;
+            min-height: 450px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .day-header {
+            font-weight: bold;
+            color: #2c3e50;
+            text-align: center;
+            padding: 0.5rem;
+            background: #3498db;
+            color: white;
+            border-radius: 4px 4px 0 0;
+            font-size: 0.9rem;
+        }
+
+        .meal-section {
+            padding: 0.75rem 0.75rem 1rem 0.75rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+
+        .meal-section:last-child {
+            border-radius: 0 0 4px 4px;
+        }
+
+        .meal-label {
+            font-weight: 700;
+            color: #2c3e50;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        .meal-content {
+            font-size: 0.85rem;
+            line-height: 1.4;
+            color: #555;
+            flex-grow: 1;
+        }
+
+        .snacks-note {
+            background: #fff3cd;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+            border-left: 3px solid #ffc107;
+        }
+
+        .shopping-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        .shopping-table th {
+            background: #e8f4f8;
+            padding: 0.75rem;
+            text-align: left;
+            font-weight: 600;
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+        }
+
+        .shopping-table td {
+            padding: 0.6rem 0.75rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .shopping-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .checkbox-cell {
+            width: 40px;
+            text-align: center;
+        }
+
+        .checkbox-cell input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .item-cell {
+            width: 50%;
+        }
+
+        .amount-cell {
+            width: 30%;
+            color: #555;
+        }
+
+        .price-cell {
+            width: 20%;
+            text-align: right;
+            color: #27ae60;
+            font-weight: 500;
+        }
+
+        ul {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        li {
+            margin: 0.25rem 0;
+        }
+
+        .grocery-store {
+            background: #e8f4f8;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+            border-left: 4px solid #3498db;
+        }
+
+        .grocery-category {
+            margin: 1rem 0;
+        }
+
+        .grocery-category h4 {
+            color: #2980b9;
+            margin-bottom: 0.5rem;
+        }
+
+        .total {
+            background: #d5f4e6;
+            padding: 0.75rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+            font-weight: bold;
+            border-left: 4px solid #27ae60;
+        }
+
+        .prep-step {
+            background: #fff3cd;
+            padding: 0.75rem;
+            margin: 0.5rem 0;
+            border-radius: 4px;
+            border-left: 3px solid #ffc107;
+        }
+
+        .note {
+            background: #f0f8ff;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+            border-left: 4px solid #5dade2;
+            font-style: italic;
+        }
+
+        @media (max-width: 900px) {
+            .calendar-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 0.5rem;
+            }
+
+            .content-section {
+                padding: 1rem;
+            }
+
+            .tab-buttons {
+                flex-direction: column;
+            }
+
+            .tab-btn {
+                width: 100%;
+            }
+
+            .calendar-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .day-column {
+                min-height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Meal Plan 2026</h1>
+        <div class="week-selector">
+            <button class="week-btn active" onclick="showWeek(1)">Week 1</button>
+            <button class="week-btn" onclick="showWeek(2)">Week 2</button>
+            <button class="week-btn" onclick="showWeek(3)">Week 3</button>
+            <button class="week-btn" onclick="showWeek(4)">Week 4</button>
+        </div>
+    </div>
+
+        </div>
+
+        <!-- WEEK 1 -->
+        <div id="week1" class="week-content" style="display: block;">
+            <div class="tab-buttons">
+                <button class="tab-btn active" onclick="showTab('meals')">Meals</button>
+                <button class="tab-btn" onclick="showTab('shopping')">Shopping</button>
+                <button class="tab-btn" onclick="showTab('prep')">Prep</button>
+            </div>
+            <!-- MEALS TAB -->
+            <div id="week1-meals" class="content-section active">
+                <h2>Week 1 Meals</h2>
+                
+                <div class="calendar-grid">
+                    <div class="day-column">
+                        <div class="day-header">MON</div>
+                        <div class="meal-section">
+                            <div class="meal-label">Breakfast</div>
+                            <div class="meal-content">Bagel<br>Greek yogurt + granola</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Lunch</div>
+                            <div class="meal-content">Chicken bowl</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Dinner</div>
+                            <div class="meal-content">Lean turkey pasta, Roasted Brussels sprouts, French bread</div>
+                        </div>
+                    </div>
+
+                    <div class="day-column">
+                        <div class="day-header">TUE</div>
+                        <div class="meal-section">
+                            <div class="meal-label">Breakfast</div>
+                            <div class="meal-content">Bagel<br>Scrambled eggs</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Lunch</div>
+                            <div class="meal-content">Turkey pasta bake</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Dinner</div>
+                            <div class="meal-content">Slow cooker pork roast, Roasting potatoes, Carrots</div>
+                        </div>
+                    </div>
+
+                    <div class="day-column">
+                        <div class="day-header">WED</div>
+                        <div class="meal-section">
+                            <div class="meal-label">Breakfast</div>
+                            <div class="meal-content">Bagel<br>Breakfast shake</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Lunch</div>
+                            <div class="meal-content">Chicken bowl</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Dinner</div>
+                            <div class="meal-content">Lean turkey pasta, Roasted Brussels sprouts, French bread</div>
+                        </div>
+                    </div>
+
+                    <div class="day-column">
+                        <div class="day-header">THU</div>
+                        <div class="meal-section">
+                            <div class="meal-label">Breakfast</div>
+                            <div class="meal-content">Bagel<br>Greek yogurt + granola</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Lunch</div>
+                            <div class="meal-content">Turkey pasta bake</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Dinner</div>
+                            <div class="meal-content">Slow cooker pork roast, Roasting potatoes, Carrots</div>
+                        </div>
+                    </div>
+
+                    <div class="day-column">
+                        <div class="day-header">FRI</div>
+                        <div class="meal-section">
+                            <div class="meal-label">Breakfast</div>
+                            <div class="meal-content">Bagel<br>Scrambled eggs</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Lunch</div>
+                            <div class="meal-content">Chicken bowl</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Dinner</div>
+                            <div class="meal-content">Lean turkey pasta, Roasted Brussels sprouts, French bread</div>
+                        </div>
+                    </div>
+
+                    <div class="day-column">
+                        <div class="day-header">SAT</div>
+                        <div class="meal-section">
+                            <div class="meal-label">Breakfast</div>
+                            <div class="meal-content">Bagel<br>Breakfast shake</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Lunch</div>
+                            <div class="meal-content">Turkey pasta bake</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Dinner</div>
+                            <div class="meal-content">Eating out</div>
+                        </div>
+                    </div>
+
+                    <div class="day-column">
+                        <div class="day-header">SUN</div>
+                        <div class="meal-section">
+                            <div class="meal-label">Breakfast</div>
+                            <div class="meal-content">Bagel<br>Your choice</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Lunch</div>
+                            <div class="meal-content">At home</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Dinner</div>
+                            <div class="meal-content">Grilled chicken breast, Sweet potato, Asparagus</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="snacks-note">
+                    <strong>Snacks (rotate throughout day):</strong>
+                    <ul>
+                        <li>String cheese + apple slices</li>
+                        <li>Beef jerky + small handful mixed nuts</li>
+                        <li>Pretzels with hummus</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- SHOPPING TAB -->
+            <div id="week1-shopping" class="content-section">
+                <h2>Week 1 Shopping List</h2>
+
+                <div class="grocery-store">
+                    <h3>WINCO</h3>
+                    
+                    <h4>Proteins</h4>
+                    <table class="shopping-table">
+                        <thead>
+                            <tr>
+                                <th class="checkbox-cell"></th>
+                                <th class="item-cell">Item</th>
+                                <th class="amount-cell">Amount</th>
+                                <th class="price-cell">Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Pork roast, lean cut</td>
+                                <td class="amount-cell">4-5 lbs</td>
+                                <td class="price-cell">$10-15</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Chicken breasts (for shredding)</td>
+                                <td class="amount-cell">3 lbs</td>
+                                <td class="price-cell">$8.04</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Ground turkey, lean</td>
+                                <td class="amount-cell">3 lbs</td>
+                                <td class="price-cell">$9.55</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Chicken breasts (Sunday dinner)</td>
+                                <td class="amount-cell">1.5 lbs</td>
+                                <td class="price-cell">$4.02</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>Dairy</h4>
+                    <table class="shopping-table">
+                        <thead>
+                            <tr>
+                                <th class="checkbox-cell"></th>
+                                <th class="item-cell">Item</th>
+                                <th class="amount-cell">Amount</th>
+                                <th class="price-cell">Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Greek yogurt</td>
+                                <td class="amount-cell">2 large containers</td>
+                                <td class="price-cell">$6</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">String cheese</td>
+                                <td class="amount-cell">1 box</td>
+                                <td class="price-cell">$4</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Veggie cream cheese</td>
+                                <td class="amount-cell">1 tub</td>
+                                <td class="price-cell">$3</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Skim milk</td>
+                                <td class="amount-cell">1 gallon</td>
+                                <td class="price-cell">$2.96</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Parmesan cheese</td>
+                                <td class="amount-cell">block or shredded</td>
+                                <td class="price-cell">$4-5</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Eggs</td>
+                                <td class="amount-cell">2 dozen</td>
+                                <td class="price-cell">$5</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>Produce</h4>
+                    <table class="shopping-table">
+                        <thead>
+                            <tr>
+                                <th class="checkbox-cell"></th>
+                                <th class="item-cell">Item</th>
+                                <th class="amount-cell">Amount</th>
+                                <th class="price-cell">Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Brussels sprouts</td>
+                                <td class="amount-cell">2 lbs</td>
+                                <td class="price-cell">$4</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Roasting potatoes</td>
+                                <td class="amount-cell">3 lbs</td>
+                                <td class="price-cell">$3</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Carrots (baby)</td>
+                                <td class="amount-cell">1 small package</td>
+                                <td class="price-cell">$1.17</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Sweet potatoes</td>
+                                <td class="amount-cell">2 large</td>
+                                <td class="price-cell">$2</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Asparagus</td>
+                                <td class="amount-cell">1.5 lbs</td>
+                                <td class="price-cell">$4</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Apples</td>
+                                <td class="amount-cell">6-8 (~2.5 lbs)</td>
+                                <td class="price-cell">$3.20</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Bananas</td>
+                                <td class="amount-cell">7 (~2.5 lbs)</td>
+                                <td class="price-cell">$0.70</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>Frozen</h4>
+                    <table class="shopping-table">
+                        <thead>
+                            <tr>
+                                <th class="checkbox-cell"></th>
+                                <th class="item-cell">Item</th>
+                                <th class="amount-cell">Amount</th>
+                                <th class="price-cell">Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Mixed berries</td>
+                                <td class="amount-cell">2 bags</td>
+                                <td class="price-cell">$6</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Mixed vegetables</td>
+                                <td class="amount-cell">3 bags</td>
+                                <td class="price-cell">$5</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>Bread/Bakery</h4>
+                    <table class="shopping-table">
+                        <thead>
+                            <tr>
+                                <th class="checkbox-cell"></th>
+                                <th class="item-cell">Item</th>
+                                <th class="amount-cell">Amount</th>
+                                <th class="price-cell">Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Bubba's whole wheat bagels</td>
+                                <td class="amount-cell">1 pack (6 count)</td>
+                                <td class="price-cell">$2.08</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">French bread</td>
+                                <td class="amount-cell">2 loaves</td>
+                                <td class="price-cell">$3</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>Pantry/Bulk</h4>
+                    <table class="shopping-table">
+                        <thead>
+                            <tr>
+                                <th class="checkbox-cell"></th>
+                                <th class="item-cell">Item</th>
+                                <th class="amount-cell">Amount</th>
+                                <th class="price-cell">Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Basmati rice</td>
+                                <td class="amount-cell">~3 lbs bulk</td>
+                                <td class="price-cell">$3.30</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Granola</td>
+                                <td class="amount-cell">bulk (~1 lb)</td>
+                                <td class="price-cell">$3</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Penne pasta</td>
+                                <td class="amount-cell">2 lbs</td>
+                                <td class="price-cell">$2.52</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Pasta sauce (base)</td>
+                                <td class="amount-cell">2 jars</td>
+                                <td class="price-cell">$5.96</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Canned crushed tomatoes</td>
+                                <td class="amount-cell">2 cans</td>
+                                <td class="price-cell">$2.96</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Tomato paste</td>
+                                <td class="amount-cell">2 small cans</td>
+                                <td class="price-cell">$1.52</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Pretzels</td>
+                                <td class="amount-cell">bulk (~1 lb)</td>
+                                <td class="price-cell">$1.98</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Mixed nuts</td>
+                                <td class="amount-cell">bulk</td>
+                                <td class="price-cell">$4</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Hummus</td>
+                                <td class="amount-cell">1 container</td>
+                                <td class="price-cell">$2.98</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">PB2 powder</td>
+                                <td class="amount-cell">bulk (if needed)</td>
+                                <td class="price-cell">$3</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Fresh-ground peanut butter</td>
+                                <td class="amount-cell">bulk (~1 lb)</td>
+                                <td class="price-cell">$2.18</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Sugar-free BBQ sauce</td>
+                                <td class="amount-cell">1 bottle (if needed)</td>
+                                <td class="price-cell">$3</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Sriracha</td>
+                                <td class="amount-cell">1 bottle (if needed)</td>
+                                <td class="price-cell">$3</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="total">WINCO SUBTOTAL: ~$100</div>
+                </div>
+
+                <div class="grocery-store">
+                    <h3>COSTCO</h3>
+                    <table class="shopping-table">
+                        <thead>
+                            <tr>
+                                <th class="checkbox-cell"></th>
+                                <th class="item-cell">Item</th>
+                                <th class="amount-cell">Amount</th>
+                                <th class="price-cell">Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Beef jerky</td>
+                                <td class="amount-cell">1 bag</td>
+                                <td class="price-cell">$12-15</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="total">COSTCO SUBTOTAL: $12-15</div>
+                </div>
+
+                <div class="total">WEEK 1 TOTAL: ~$115</div>
+            </div>
+
+            <!-- PREP TAB -->
+            <div id="week1-prep" class="content-section">
+                <h2>Week 1 Prep Instructions</h2>
+                <p class="note">Total prep time: ~5-6 hours</p>
+
+                <h3>Morning (9am-12pm)</h3>
+                <div class="prep-step">1. Start slow cooker pork roast for Tuesday/Thursday dinners only</div>
+                <div class="prep-step">2. Make turkey pasta sauce - cook ground turkey, build sauce with base jars + crushed tomatoes + paste + spices + brown sugar</div>
+                <div class="prep-step">3. Cook pasta for the week - split into portions for dinner (Mon/Wed/Fri) and lunch (Tue/Thu/Sat)</div>
+                <div class="prep-step">4. Prep Brussels sprouts - trim and halve, store in container</div>
+                <div class="prep-step">5. French bread - no prep needed, just have on hand</div>
+
+                <h3>Afternoon (1pm-3pm)</h3>
+                <div class="prep-step">6. Start second slow cooker batch - chicken breasts for lunch bowls (Mon/Wed/Fri)</div>
+                <div class="prep-step">7. Cook basmati rice - large batch for the week (both dinners and lunches)</div>
+                <div class="prep-step">8. Portion mixed veggies into bags for easy reheating</div>
+                <div class="prep-step">9. Prep roasting potatoes & carrots - wash, cut, store together</div>
+                <div class="prep-step">10. Make breakfast shake prep - portion frozen berries into individual bags</div>
+
+                <h3>Final Hour (3pm-4pm)</h3>
+                <div class="prep-step">11. Shred pork once cool (for dinners), store in bulk container</div>
+                <div class="prep-step">12. Shred chicken once cool (for lunches), store in bulk container</div>
+                <div class="prep-step">13. Assemble turkey pasta bake portions for lunches (Tue/Thu/Sat)</div>
+                <div class="prep-step">14. Slice vegetables for snacks (apples into container with lemon water to prevent browning)</div>
+                <div class="prep-step">15. Store everything in bulk glass/stainless containers</div>
+
+                <h3>Storage Notes</h3>
+                <ul>
+                    <li>Keep proteins, rice, veggies, pasta in separate bulk containers</li>
+                    <li>Portion lunches every 2-3 days (both eating the same meals)</li>
+                    <li>Chicken bowls (Mon/Wed/Fri), Turkey pasta bake (Tue/Thu/Sat)</li>
+                    <li>French bread can be sliced and frozen if needed to extend freshness</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- WEEK 2 -->
+        <div id="week2" class="week-content">
+            <div class="tab-buttons">
+                <button class="tab-btn active" onclick="showTab('meals')">Meals</button>
+                <button class="tab-btn" onclick="showTab('shopping')">Shopping</button>
+                <button class="tab-btn" onclick="showTab('prep')">Prep</button>
+            </div>
+            <!-- MEALS TAB -->
+            <div id="week2-meals" class="content-section active">
+                <h2>Week 2 Meals</h2>
+                
+                <div class="calendar-grid">
+                    <div class="day-column">
+                        <div class="day-header">MON</div>
+                        <div class="meal-section">
+                            <div class="meal-label">Breakfast</div>
+                            <div class="meal-content">Bagel<br>Breakfast quiche</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Lunch</div>
+                            <div class="meal-content">Pork bowl</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Dinner</div>
+                            <div class="meal-content">Honey-glazed salmon, Roasted small potatoes, Asparagus</div>
+                        </div>
+                    </div>
+
+                    <div class="day-column">
+                        <div class="day-header">TUE</div>
+                        <div class="meal-section">
+                            <div class="meal-label">Breakfast</div>
+                            <div class="meal-content">Bagel<br>Breakfast quiche</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Lunch</div>
+                            <div class="meal-content">Turkey pasta bake</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Dinner</div>
+                            <div class="meal-content">Turkey & pork meatloaf, Mashed potatoes, Roasted Brussels sprouts & broccoli</div>
+                        </div>
+                    </div>
+
+                    <div class="day-column">
+                        <div class="day-header">WED</div>
+                        <div class="meal-section">
+                            <div class="meal-label">Breakfast</div>
+                            <div class="meal-content">Bagel<br>Breakfast quiche</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Lunch</div>
+                            <div class="meal-content">Pork bowl</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Dinner</div>
+                            <div class="meal-content">Honey-glazed salmon, Roasted small potatoes, Asparagus</div>
+                        </div>
+                    </div>
+
+                    <div class="day-column">
+                        <div class="day-header">THU</div>
+                        <div class="meal-section">
+                            <div class="meal-label">Breakfast</div>
+                            <div class="meal-content">Bagel<br>Breakfast quiche</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Lunch</div>
+                            <div class="meal-content">Turkey pasta bake</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Dinner</div>
+                            <div class="meal-content">Turkey & pork meatloaf, Mashed potatoes, Roasted Brussels sprouts & broccoli</div>
+                        </div>
+                    </div>
+
+                    <div class="day-column">
+                        <div class="day-header">FRI</div>
+                        <div class="meal-section">
+                            <div class="meal-label">Breakfast</div>
+                            <div class="meal-content">Bagel<br>Breakfast quiche</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Lunch</div>
+                            <div class="meal-content">Pork bowl</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Dinner</div>
+                            <div class="meal-content">Honey-glazed salmon, Roasted small potatoes, Asparagus</div>
+                        </div>
+                    </div>
+
+                    <div class="day-column">
+                        <div class="day-header">SAT</div>
+                        <div class="meal-section">
+                            <div class="meal-label">Breakfast</div>
+                            <div class="meal-content">Bagel<br>Breakfast quiche</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Lunch</div>
+                            <div class="meal-content">Turkey pasta bake</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Dinner</div>
+                            <div class="meal-content">Eating out</div>
+                        </div>
+                    </div>
+
+                    <div class="day-column">
+                        <div class="day-header">SUN</div>
+                        <div class="meal-section">
+                            <div class="meal-label">Breakfast</div>
+                            <div class="meal-content">Bagel<br>Breakfast quiche</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Lunch</div>
+                            <div class="meal-content">At home</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Dinner</div>
+                            <div class="meal-content">Flexible (leftovers)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="snacks-note">
+                    <strong>Snacks (rotate throughout day):</strong>
+                    <ul>
+                        <li>String cheese + apple slices</li>
+                        <li>Beef jerky + small handful mixed nuts</li>
+                        <li>Pretzels with hummus</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- SHOPPING TAB -->
+            <div id="week2-shopping" class="content-section">
+                <h2>Week 2 Shopping List</h2>
+
+                <div class="grocery-store">
+                    <h3>WINCO</h3>
+                    
+                    <h4>Proteins</h4>
+                    <table class="shopping-table">
+                        <thead>
+                            <tr>
+                                <th class="checkbox-cell"></th>
+                                <th class="item-cell">Item</th>
+                                <th class="amount-cell">Amount</th>
+                                <th class="price-cell">Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Ground turkey, lean (for turkey pasta bake)</td>
+                                <td class="amount-cell">3 lbs</td>
+                                <td class="price-cell">$9.55</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Pork roast, lean cut (for dinners + lunch bowls)</td>
+                                <td class="amount-cell">4-5 lbs</td>
+                                <td class="price-cell">$10-15</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Hot Italian sausage (for quiche)</td>
+                                <td class="amount-cell">1 lb</td>
+                                <td class="price-cell">$4-5</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>Dairy</h4>
+                    <table class="shopping-table">
+                        <thead>
+                            <tr>
+                                <th class="checkbox-cell"></th>
+                                <th class="item-cell">Item</th>
+                                <th class="amount-cell">Amount</th>
+                                <th class="price-cell">Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">String cheese</td>
+                                <td class="amount-cell">1 box</td>
+                                <td class="price-cell">$4</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Veggie cream cheese</td>
+                                <td class="amount-cell">1 tub</td>
+                                <td class="price-cell">$3</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Skim milk, ORGANIC</td>
+                                <td class="amount-cell">1 gallon</td>
+                                <td class="price-cell">$5-6</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Ricotta cheese</td>
+                                <td class="amount-cell">1 large container</td>
+                                <td class="price-cell">$4-5</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Feta cheese</td>
+                                <td class="amount-cell">1 container</td>
+                                <td class="price-cell">$4</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Mozzarella cheese (shredded)</td>
+                                <td class="amount-cell">1 bag</td>
+                                <td class="price-cell">$4</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Parmesan cheese</td>
+                                <td class="amount-cell">block or shredded</td>
+                                <td class="price-cell">$4-5</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Eggs, ORGANIC</td>
+                                <td class="amount-cell">2 dozen</td>
+                                <td class="price-cell">$8-10</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Butter</td>
+                                <td class="amount-cell">1 stick (if needed)</td>
+                                <td class="price-cell">$3</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>Produce</h4>
+                    <table class="shopping-table">
+                        <thead>
+                            <tr>
+                                <th class="checkbox-cell"></th>
+                                <th class="item-cell">Item</th>
+                                <th class="amount-cell">Amount</th>
+                                <th class="price-cell">Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Red bell pepper</td>
+                                <td class="amount-cell">2</td>
+                                <td class="price-cell">$3</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Fresh spinach</td>
+                                <td class="amount-cell">1 large container</td>
+                                <td class="price-cell">$4</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">White onion</td>
+                                <td class="amount-cell">2-3 medium (~2 lbs)</td>
+                                <td class="price-cell">$0.96</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Small roasting potatoes</td>
+                                <td class="amount-cell">4 lbs</td>
+                                <td class="price-cell">$5</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Russet potatoes (for mashing)</td>
+                                <td class="amount-cell">3-4 lbs</td>
+                                <td class="price-cell">$4</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Asparagus</td>
+                                <td class="amount-cell">2 lbs</td>
+                                <td class="price-cell">$6</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Brussels sprouts</td>
+                                <td class="amount-cell">2 lbs</td>
+                                <td class="price-cell">$4</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Broccoli</td>
+                                <td class="amount-cell">2 heads (~2 lbs)</td>
+                                <td class="price-cell">$3.94</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Fresh rosemary</td>
+                                <td class="amount-cell">1 bunch</td>
+                                <td class="price-cell">$2</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Fresh garlic</td>
+                                <td class="amount-cell">1 bulb</td>
+                                <td class="price-cell">$1</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Apples</td>
+                                <td class="amount-cell">6-8 (~2.5 lbs)</td>
+                                <td class="price-cell">$3.20</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Bananas</td>
+                                <td class="amount-cell">7 (~2.5 lbs)</td>
+                                <td class="price-cell">$0.70</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>Frozen</h4>
+                    <table class="shopping-table">
+                        <thead>
+                            <tr>
+                                <th class="checkbox-cell"></th>
+                                <th class="item-cell">Item</th>
+                                <th class="amount-cell">Amount</th>
+                                <th class="price-cell">Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Pie crust (for quiche)</td>
+                                <td class="amount-cell">1 package</td>
+                                <td class="price-cell">$3</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Mixed vegetables (for lunch bowls)</td>
+                                <td class="amount-cell">3 bags</td>
+                                <td class="price-cell">$5</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>Bread/Bakery</h4>
+                    <table class="shopping-table">
+                        <thead>
+                            <tr>
+                                <th class="checkbox-cell"></th>
+                                <th class="item-cell">Item</th>
+                                <th class="amount-cell">Amount</th>
+                                <th class="price-cell">Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Bubba's whole wheat bagels</td>
+                                <td class="amount-cell">1 pack (6 count)</td>
+                                <td class="price-cell">$2.08</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>Pantry/Bulk</h4>
+                    <table class="shopping-table">
+                        <thead>
+                            <tr>
+                                <th class="checkbox-cell"></th>
+                                <th class="item-cell">Item</th>
+                                <th class="amount-cell">Amount</th>
+                                <th class="price-cell">Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Penne pasta (for turkey pasta bake)</td>
+                                <td class="amount-cell">2 lbs bulk</td>
+                                <td class="price-cell">$2.52</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Basmati rice (for lunch bowls)</td>
+                                <td class="amount-cell">~3 lbs bulk</td>
+                                <td class="price-cell">$3.30</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Breadcrumbs</td>
+                                <td class="amount-cell">1 container</td>
+                                <td class="price-cell">$3</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Honey</td>
+                                <td class="amount-cell">1 bottle (if needed)</td>
+                                <td class="price-cell">$5</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Tamari or soy sauce</td>
+                                <td class="amount-cell">1 bottle (if needed)</td>
+                                <td class="price-cell">$4</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Worcestershire sauce</td>
+                                <td class="amount-cell">1 bottle (if needed)</td>
+                                <td class="price-cell">$3</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">White vinegar</td>
+                                <td class="amount-cell">1 bottle (if needed)</td>
+                                <td class="price-cell">$2</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Ketchup</td>
+                                <td class="amount-cell">1 bottle (if needed)</td>
+                                <td class="price-cell">$3</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Pasta sauce (base, for turkey pasta bake)</td>
+                                <td class="amount-cell">2 jars</td>
+                                <td class="price-cell">$5.96</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Canned crushed tomatoes (for turkey pasta bake)</td>
+                                <td class="amount-cell">2 cans</td>
+                                <td class="price-cell">$2.96</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Tomato paste (for turkey pasta bake)</td>
+                                <td class="amount-cell">2 small cans</td>
+                                <td class="price-cell">$1.52</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Pretzels</td>
+                                <td class="amount-cell">bulk (~1 lb)</td>
+                                <td class="price-cell">$1.98</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Mixed nuts</td>
+                                <td class="amount-cell">bulk</td>
+                                <td class="price-cell">$4</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Hummus</td>
+                                <td class="amount-cell">1 container</td>
+                                <td class="price-cell">$2.98</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Sugar-free BBQ sauce</td>
+                                <td class="amount-cell">1 bottle (if needed)</td>
+                                <td class="price-cell">$3</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Sriracha</td>
+                                <td class="amount-cell">1 bottle (if needed)</td>
+                                <td class="price-cell">$3</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="total">WINCO SUBTOTAL: ~$120</div>
+                </div>
+
+                <div class="grocery-store">
+                    <h3>COSTCO</h3>
+                    <table class="shopping-table">
+                        <thead>
+                            <tr>
+                                <th class="checkbox-cell"></th>
+                                <th class="item-cell">Item</th>
+                                <th class="amount-cell">Amount</th>
+                                <th class="price-cell">Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Salmon fillets (skinless)</td>
+                                <td class="amount-cell">~3 lbs</td>
+                                <td class="price-cell">$30-40</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Beef jerky</td>
+                                <td class="amount-cell">1 bag (if needed)</td>
+                                <td class="price-cell">$12-15</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="total">COSTCO SUBTOTAL: $30-55</div>
+                </div>
+
+                <div class="total">WEEK 2 TOTAL: ~$165</div>
+            </div>
+            
+            <!-- PREP TAB -->
+            <div id="week2-prep" class="content-section">
+                <h2>Week 2 Prep Instructions</h2>
+                <p class="note">Total prep time: ~5-6 hours</p>
+
+                <h3>Morning (9am-12pm)</h3>
+                <div class="prep-step">1. Make breakfast quiche - cook sausage, sauté peppers and spinach, mix with ricotta/feta/eggs, pour into pie crust, bake at 375°F for 45-50 min</div>
+                <div class="prep-step">2. Start slow cooker pork roast (for Tuesday/Thursday dinners + shredded for lunch bowls)</div>
+                <div class="prep-step">3. Make turkey pasta sauce - cook ground turkey, build sauce with base jars + crushed tomatoes + paste + spices + brown sugar</div>
+                <div class="prep-step">4. Cook pasta for turkey pasta bake</div>
+                <div class="prep-step">5. Make turkey & pork meatloaf - mix ground turkey, pork sausage, breadcrumbs, eggs, onion, spices; form loaf, make glaze, bake at 350°F for 60-75 min</div>
+
+                <h3>Afternoon (1pm-3pm)</h3>
+                <div class="prep-step">6. Prep small roasting potatoes - wash, halve if large, toss with olive oil, salt, pepper, fresh rosemary</div>
+                <div class="prep-step">7. Roast small potatoes at 425°F for 25-30 min (make batch for Mon/Wed/Fri)</div>
+                <div class="prep-step">8. Cook basmati rice - large batch for lunch bowls (Mon/Wed/Fri)</div>
+                <div class="prep-step">9. Prep vegetables - trim asparagus, halve Brussels sprouts, cut broccoli into florets, store in containers</div>
+                <div class="prep-step">10. Portion mixed veggies into bags for lunch bowls</div>
+                <div class="prep-step">11. Make honey-salmon glaze - mix honey, tamari, minced garlic, sriracha, melted butter, olive oil, store in jar</div>
+                <div class="prep-step">12. Prep mashed potatoes - peel and cube russets, boil until tender, mash with butter and milk</div>
+
+                <h3>Final Hour (3pm-4pm)</h3>
+                <div class="prep-step">13. Shred pork once cool (for lunches Mon/Wed/Fri), store in bulk container</div>
+                <div class="prep-step">14. Slice quiche into portions for the week</div>
+                <div class="prep-step">15. Slice meatloaf (if cooling allows) or leave whole to slice throughout week</div>
+                <div class="prep-step">16. Assemble turkey pasta bake portions for lunches (Tue/Thu/Sat)</div>
+                <div class="prep-step">17. Slice vegetables for snacks (apples into container with lemon water)</div>
+                <div class="prep-step">18. Store everything in bulk containers</div>
+
+                <h3>Cooking Notes</h3>
+                <div class="note">
+                    <strong>Honey-Glazed Salmon (Mon/Wed/Fri):</strong><br>
+                    • Day of: Remove salmon from fridge 15 min before cooking<br>
+                    • Preheat broiler on high<br>
+                    • Brush salmon generously with glaze<br>
+                    • Broil 4-6 inches from heat for 6-8 min (don't flip)<br>
+                    • Serve with reheated roasted potatoes and steamed asparagus
+                </div>
+
+                <h3>Storage Notes</h3>
+                <ul>
+                    <li>Quiche stores well for 5-7 days in fridge</li>
+                    <li>Shredded pork for lunch bowls stores in bulk container</li>
+                    <li>Turkey pasta bake portions well and reheats easily</li>
+                    <li>Meatloaf keeps for full week, slice as needed</li>
+                    <li>Salmon is best cooked fresh on serving days (doesn't reheat well)</li>
+                    <li>Portion lunches every 2-3 days (both eating the same meals)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- WEEK 3 -->
+        <div id="week3" class="week-content">
+            <div class="tab-buttons">
+                <button class="tab-btn active" onclick="showTab('meals')">Meals</button>
+                <button class="tab-btn" onclick="showTab('shopping')">Shopping</button>
+                <button class="tab-btn" onclick="showTab('prep')">Prep</button>
+            </div>
+            <!-- MEALS TAB -->
+            <div id="week3-meals" class="content-section active">
+                <h2>Week 3 Meals</h2>
+                
+                <div class="calendar-grid">
+                    <div class="day-column">
+                        <div class="day-header">MON</div>
+                        <div class="meal-section">
+                            <div class="meal-label">Breakfast</div>
+                            <div class="meal-content">Bagel<br>Greek yogurt + granola</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Lunch</div>
+                            <div class="meal-content">Chicken bowl</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Dinner</div>
+                            <div class="meal-content">Ground turkey chili, Cornbread, Sheet pan roasted veggies</div>
+                        </div>
+                    </div>
+
+                    <div class="day-column">
+                        <div class="day-header">TUE</div>
+                        <div class="meal-section">
+                            <div class="meal-label">Breakfast</div>
+                            <div class="meal-content">Bagel<br>Scrambled eggs + optional turkey bacon</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Lunch</div>
+                            <div class="meal-content">Turkey pasta bake</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Dinner</div>
+                            <div class="meal-content">Skirt steak fajitas, Mexican rice, Baked beans, Greek salad</div>
+                        </div>
+                    </div>
+
+                    <div class="day-column">
+                        <div class="day-header">WED</div>
+                        <div class="meal-section">
+                            <div class="meal-label">Breakfast</div>
+                            <div class="meal-content">Bagel<br>Breakfast shake</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Lunch</div>
+                            <div class="meal-content">Chicken bowl</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Dinner</div>
+                            <div class="meal-content">Ground turkey chili, Cornbread, Sheet pan roasted veggies</div>
+                        </div>
+                    </div>
+
+                    <div class="day-column">
+                        <div class="day-header">THU</div>
+                        <div class="meal-section">
+                            <div class="meal-label">Breakfast</div>
+                            <div class="meal-content">Bagel<br>Greek yogurt + granola</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Lunch</div>
+                            <div class="meal-content">Turkey pasta bake</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Dinner</div>
+                            <div class="meal-content">Skirt steak fajitas, Mexican rice, Baked beans, Greek salad</div>
+                        </div>
+                    </div>
+
+                    <div class="day-column">
+                        <div class="day-header">FRI</div>
+                        <div class="meal-section">
+                            <div class="meal-label">Breakfast</div>
+                            <div class="meal-content">Bagel<br>Scrambled eggs + optional turkey bacon</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Lunch</div>
+                            <div class="meal-content">Chicken bowl</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Dinner</div>
+                            <div class="meal-content">Ground turkey chili, Cornbread, Sheet pan roasted veggies</div>
+                        </div>
+                    </div>
+
+                    <div class="day-column">
+                        <div class="day-header">SAT</div>
+                        <div class="meal-section">
+                            <div class="meal-label">Breakfast</div>
+                            <div class="meal-content">Bagel<br>Breakfast shake</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Lunch</div>
+                            <div class="meal-content">Turkey pasta bake</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Dinner</div>
+                            <div class="meal-content">Eating out</div>
+                        </div>
+                    </div>
+
+                    <div class="day-column">
+                        <div class="day-header">SUN</div>
+                        <div class="meal-section">
+                            <div class="meal-label">Breakfast</div>
+                            <div class="meal-content">Bagel<br>Your choice</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Lunch</div>
+                            <div class="meal-content">At home</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Dinner</div>
+                            <div class="meal-content">Flexible (leftovers or your choice)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="snacks-note">
+                    <strong>Snacks (rotate throughout day):</strong>
+                    <ul>
+                        <li>String cheese + apple slices</li>
+                        <li>Beef jerky + small handful mixed nuts</li>
+                        <li>Pretzels with hummus</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- SHOPPING TAB -->
+            <div id="week3-shopping" class="content-section">
+                <h2>Week 3 Shopping List</h2>
+
+                <div class="grocery-store">
+                    <h3>WINCO</h3>
+                    
+                    <h4>Proteins</h4>
+                    <table class="shopping-table">
+                        <thead>
+                            <tr>
+                                <th class="checkbox-cell"></th>
+                                <th class="item-cell">Item</th>
+                                <th class="amount-cell">Amount</th>
+                                <th class="price-cell">Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Ground turkey, lean (for chili + pasta bake)</td>
+                                <td class="amount-cell">6-7 lbs</td>
+                                <td class="price-cell">$19.10</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Chicken breasts (for shredding), ORGANIC</td>
+                                <td class="amount-cell">3 lbs</td>
+                                <td class="price-cell">$12-15</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>Dairy</h4>
+                    <table class="shopping-table">
+                        <thead>
+                            <tr>
+                                <th class="checkbox-cell"></th>
+                                <th class="item-cell">Item</th>
+                                <th class="amount-cell">Amount</th>
+                                <th class="price-cell">Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Greek yogurt</td>
+                                <td class="amount-cell">2 large containers</td>
+                                <td class="price-cell">$6</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">String cheese</td>
+                                <td class="amount-cell">1 box</td>
+                                <td class="price-cell">$4</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Veggie cream cheese</td>
+                                <td class="amount-cell">1 tub</td>
+                                <td class="price-cell">$3</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Skim milk, ORGANIC</td>
+                                <td class="amount-cell">1 gallon</td>
+                                <td class="price-cell">$5-6</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Shredded Mexican mixed cheese</td>
+                                <td class="amount-cell">1 bag</td>
+                                <td class="price-cell">$4</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Feta cheese</td>
+                                <td class="amount-cell">1 container</td>
+                                <td class="price-cell">$4</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Eggs, ORGANIC</td>
+                                <td class="amount-cell">2 dozen</td>
+                                <td class="price-cell">$8-10</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>Produce</h4>
+                    <table class="shopping-table">
+                        <thead>
+                            <tr>
+                                <th class="checkbox-cell"></th>
+                                <th class="item-cell">Item</th>
+                                <th class="amount-cell">Amount</th>
+                                <th class="price-cell">Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Yellow onion</td>
+                                <td class="amount-cell">2-3 large (~3 lbs)</td>
+                                <td class="price-cell">$1.44</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Green bell pepper</td>
+                                <td class="amount-cell">2 large</td>
+                                <td class="price-cell">$3</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Bell peppers for fajitas (red, green, yellow mix)</td>
+                                <td class="amount-cell">3-4</td>
+                                <td class="price-cell">$5</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Sweet potatoes</td>
+                                <td class="amount-cell">3-4 medium</td>
+                                <td class="price-cell">$4</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Brussels sprouts</td>
+                                <td class="amount-cell">2 lbs</td>
+                                <td class="price-cell">$4</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Carrots (baby)</td>
+                                <td class="amount-cell">2 small packages</td>
+                                <td class="price-cell">$2.34</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Mixed salad greens</td>
+                                <td class="amount-cell">1 large container</td>
+                                <td class="price-cell">$4</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Cucumber</td>
+                                <td class="amount-cell">2</td>
+                                <td class="price-cell">$2</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Fresh cilantro</td>
+                                <td class="amount-cell">2 bunches</td>
+                                <td class="price-cell">$2</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Limes</td>
+                                <td class="amount-cell">4-6</td>
+                                <td class="price-cell">$2</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Apples</td>
+                                <td class="amount-cell">6-8 (~2.5 lbs)</td>
+                                <td class="price-cell">$3.20</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Bananas</td>
+                                <td class="amount-cell">7 (~2.5 lbs)</td>
+                                <td class="price-cell">$0.70</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>Frozen</h4>
+                    <table class="shopping-table">
+                        <thead>
+                            <tr>
+                                <th class="checkbox-cell"></th>
+                                <th class="item-cell">Item</th>
+                                <th class="amount-cell">Amount</th>
+                                <th class="price-cell">Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Mixed berries</td>
+                                <td class="amount-cell">2 bags</td>
+                                <td class="price-cell">$6</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Mixed vegetables</td>
+                                <td class="amount-cell">3 bags</td>
+                                <td class="price-cell">$5</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>Bread/Bakery</h4>
+                    <table class="shopping-table">
+                        <thead>
+                            <tr>
+                                <th class="checkbox-cell"></th>
+                                <th class="item-cell">Item</th>
+                                <th class="amount-cell">Amount</th>
+                                <th class="price-cell">Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Bubba's whole wheat bagels</td>
+                                <td class="amount-cell">1 pack (6 count)</td>
+                                <td class="price-cell">$2.08</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Flour tortillas</td>
+                                <td class="amount-cell">1 package</td>
+                                <td class="price-cell">$3</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Cornbread mix</td>
+                                <td class="amount-cell">2 boxes</td>
+                                <td class="price-cell">$4</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>Canned/Jarred</h4>
+                    <table class="shopping-table">
+                        <thead>
+                            <tr>
+                                <th class="checkbox-cell"></th>
+                                <th class="item-cell">Item</th>
+                                <th class="amount-cell">Amount</th>
+                                <th class="price-cell">Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Kidney beans</td>
+                                <td class="amount-cell">2 cans</td>
+                                <td class="price-cell">$2</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Chili beans</td>
+                                <td class="amount-cell">2 cans</td>
+                                <td class="price-cell">$2</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Baked beans</td>
+                                <td class="amount-cell">2 cans</td>
+                                <td class="price-cell">$3</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Crushed tomatoes (for chili + pasta bake)</td>
+                                <td class="amount-cell">4 large cans</td>
+                                <td class="price-cell">$5.92</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Tomato sauce</td>
+                                <td class="amount-cell">2 cans</td>
+                                <td class="price-cell">$2</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Tomato paste (for chili + pasta bake)</td>
+                                <td class="amount-cell">4 small cans</td>
+                                <td class="price-cell">$3.04</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Pasta sauce (base, for turkey pasta bake)</td>
+                                <td class="amount-cell">2 jars</td>
+                                <td class="price-cell">$5.96</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Kalamata olives</td>
+                                <td class="amount-cell">1 jar</td>
+                                <td class="price-cell">$3</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>Pantry/Bulk</h4>
+                    <table class="shopping-table">
+                        <thead>
+                            <tr>
+                                <th class="checkbox-cell"></th>
+                                <th class="item-cell">Item</th>
+                                <th class="amount-cell">Amount</th>
+                                <th class="price-cell">Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Basmati rice</td>
+                                <td class="amount-cell">~3 lbs bulk</td>
+                                <td class="price-cell">$3.30</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Long grain white rice (for Mexican rice)</td>
+                                <td class="amount-cell">2 lbs bulk</td>
+                                <td class="price-cell">$2.20</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Penne pasta (for turkey pasta bake)</td>
+                                <td class="amount-cell">2 lbs bulk</td>
+                                <td class="price-cell">$2.52</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Granola</td>
+                                <td class="amount-cell">bulk (~1 lb)</td>
+                                <td class="price-cell">$3</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Tortilla chips</td>
+                                <td class="amount-cell">1 bag</td>
+                                <td class="price-cell">$3</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Pretzels</td>
+                                <td class="amount-cell">bulk (~1 lb)</td>
+                                <td class="price-cell">$1.98</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Mixed nuts</td>
+                                <td class="amount-cell">bulk</td>
+                                <td class="price-cell">$4</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Hummus</td>
+                                <td class="amount-cell">1 container</td>
+                                <td class="price-cell">$2.98</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">PB2 powder</td>
+                                <td class="amount-cell">bulk (if needed)</td>
+                                <td class="price-cell">$3</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Fresh-ground peanut butter</td>
+                                <td class="amount-cell">bulk (~1 lb)</td>
+                                <td class="price-cell">$2.18</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Sugar-free BBQ sauce</td>
+                                <td class="amount-cell">1 bottle (if needed)</td>
+                                <td class="price-cell">$3</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Sriracha</td>
+                                <td class="amount-cell">1 bottle (if needed)</td>
+                                <td class="price-cell">$3</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Greek salad dressing</td>
+                                <td class="amount-cell">1 bottle</td>
+                                <td class="price-cell">$4</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="total">WINCO SUBTOTAL: ~$145</div>
+                </div>
+
+                <div class="grocery-store">
+                    <h3>RANCHO MARKETS</h3>
+                    <table class="shopping-table">
+                        <thead>
+                            <tr>
+                                <th class="checkbox-cell"></th>
+                                <th class="item-cell">Item</th>
+                                <th class="amount-cell">Amount</th>
+                                <th class="price-cell">Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Marinated skirt steak</td>
+                                <td class="amount-cell">2-3 lbs</td>
+                                <td class="price-cell">$20-30</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Pico de gallo</td>
+                                <td class="amount-cell">1 container</td>
+                                <td class="price-cell">$3-4</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Salsa (optional)</td>
+                                <td class="amount-cell">1 tub</td>
+                                <td class="price-cell">$7</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="total">RANCHO MARKETS SUBTOTAL: $30-41</div>
+                </div>
+
+                <div class="grocery-store">
+                    <h3>COSTCO</h3>
+                    <table class="shopping-table">
+                        <thead>
+                            <tr>
+                                <th class="checkbox-cell"></th>
+                                <th class="item-cell">Item</th>
+                                <th class="amount-cell">Amount</th>
+                                <th class="price-cell">Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Beef jerky</td>
+                                <td class="amount-cell">1 bag (if needed)</td>
+                                <td class="price-cell">$12-15</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="total">COSTCO SUBTOTAL: $0-15</div>
+                </div>
+
+                <div class="total">WEEK 3 TOTAL: ~$190</div>
+            </div>
+
+            <!-- PREP TAB -->
+            <div id="week3-prep" class="content-section">
+                <h2>Week 3 Prep Instructions</h2>
+                <p class="note">Total prep time: ~5-6 hours</p>
+
+                <h3>Morning (9am-12pm)</h3>
+                <div class="prep-step">1. Start slow cooker chicken breasts for lunch bowls (4 hours on low with broth/seasoning)</div>
+                <div class="prep-step">2. Make ground turkey chili - brown half the turkey (3-4 lbs) with onions, add peppers, beans, tomatoes, spices, simmer 1-2 hours</div>
+                <div class="prep-step">3. Make turkey pasta sauce - brown remaining turkey (3 lbs), build sauce with base jars + crushed tomatoes + paste + spices + brown sugar</div>
+                <div class="prep-step">4. Cook pasta for turkey pasta bake</div>
+                <div class="prep-step">5. Cook basmati rice - large batch for lunch bowls</div>
+
+                <h3>Afternoon (1pm-3pm)</h3>
+                <div class="prep-step">6. Cook Mexican rice - sauté with tomato sauce, cumin, garlic powder</div>
+                <div class="prep-step">7. Prep sheet pan vegetables - cube sweet potatoes, halve Brussels sprouts, cut carrots into sticks, toss with olive oil/salt/pepper</div>
+                <div class="prep-step">8. Roast sheet pan vegetables at 425°F for 25-30 min (make large batch for multiple meals)</div>
+                <div class="prep-step">9. Bake cornbread (follow box instructions, make 2 batches for week)</div>
+                <div class="prep-step">10. Prep Greek salad components - wash greens, slice cucumbers, portion feta and olives (assemble fresh on serving days)</div>
+                <div class="prep-step">11. Portion mixed veggies for lunch bowls</div>
+                <div class="prep-step">12. Make breakfast shake prep - portion frozen berries into individual bags</div>
+
+                <h3>Final Hour (3pm-4pm)</h3>
+                <div class="prep-step">13. Shred chicken once cool, store in bulk container</div>
+                <div class="prep-step">14. Assemble turkey pasta bake portions for lunches (Tue/Thu/Sat)</div>
+                <div class="prep-step">15. Slice vegetables for snacks (apples into container with lemon water)</div>
+                <div class="prep-step">16. Portion chili into containers for easy reheating</div>
+                <div class="prep-step">17. Store Mexican rice, baked beans in containers</div>
+                <div class="prep-step">18. Check that you have all fajita toppings ready (cheese, cilantro, pico, tortillas)</div>
+
+                <h3>Cooking Notes</h3>
+                <div class="note">
+                    <strong>Skirt Steak Fajitas (Tue/Thu):</strong><br>
+                    • Day of: Remove steak from fridge 30 min before cooking<br>
+                    • Slice peppers and onions into strips<br>
+                    • Heat cast iron pan or grill to high heat<br>
+                    • Cook steak 3-4 min per side for medium-rare, let rest 5 min, slice against grain<br>
+                    • Sauté peppers and onions until tender<br>
+                    • Serve with warm tortillas, Mexican rice, baked beans, Greek salad, chips & salsa
+                </div>
+
+                <h3>Storage Notes</h3>
+                <ul>
+                    <li>Chili stores well - keeps for full week, freezes well if extra</li>
+                    <li>Mexican rice and baked beans in bulk containers, portion on serving days</li>
+                    <li>Cornbread stores at room temp for 3-4 days, freeze extra if needed</li>
+                    <li>Skirt steak best cooked fresh (doesn't reheat well)</li>
+                    <li>Greek salad components stored separately, assemble fresh</li>
+                    <li>Portion lunches every 2-3 days (both eating the same meals)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- WEEK 4 -->
+        <div id="week4" class="week-content">
+            <div class="tab-buttons">
+                <button class="tab-btn active" onclick="showTab('meals')">Meals</button>
+                <button class="tab-btn" onclick="showTab('shopping')">Shopping</button>
+                <button class="tab-btn" onclick="showTab('prep')">Prep</button>
+            </div>            <!-- MEALS TAB -->
+            <div id="week4-meals" class="content-section active">
+                <h2>Week 4 Meals</h2>
+                
+                <div class="calendar-grid">
+                    <div class="day-column">
+                        <div class="day-header">MON</div>
+                        <div class="meal-section">
+                            <div class="meal-label">Breakfast</div>
+                            <div class="meal-content">Bagel<br>Greek yogurt + granola</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Lunch</div>
+                            <div class="meal-content">Pork bowl</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Dinner</div>
+                            <div class="meal-content">Chicken Marbella, Basmati rice, Steamed green beans</div>
+                        </div>
+                    </div>
+
+                    <div class="day-column">
+                        <div class="day-header">TUE</div>
+                        <div class="meal-section">
+                            <div class="meal-label">Breakfast</div>
+                            <div class="meal-content">Bagel<br>Scrambled eggs + optional turkey bacon</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Lunch</div>
+                            <div class="meal-content">Turkey pasta bake</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Dinner</div>
+                            <div class="meal-content">Seared Ahi Tuna steaks, Couscous, Steamed broccoli</div>
+                        </div>
+                    </div>
+
+                    <div class="day-column">
+                        <div class="day-header">WED</div>
+                        <div class="meal-section">
+                            <div class="meal-label">Breakfast</div>
+                            <div class="meal-content">Bagel<br>Breakfast shake</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Lunch</div>
+                            <div class="meal-content">Pork bowl</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Dinner</div>
+                            <div class="meal-content">Chicken Marbella, Basmati rice, Steamed green beans</div>
+                        </div>
+                    </div>
+
+                    <div class="day-column">
+                        <div class="day-header">THU</div>
+                        <div class="meal-section">
+                            <div class="meal-label">Breakfast</div>
+                            <div class="meal-content">Bagel<br>Greek yogurt + granola</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Lunch</div>
+                            <div class="meal-content">Turkey pasta bake</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Dinner</div>
+                            <div class="meal-content">Seared Ahi Tuna steaks, Couscous, Steamed broccoli</div>
+                        </div>
+                    </div>
+
+                    <div class="day-column">
+                        <div class="day-header">FRI</div>
+                        <div class="meal-section">
+                            <div class="meal-label">Breakfast</div>
+                            <div class="meal-content">Bagel<br>Scrambled eggs + optional turkey bacon</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Lunch</div>
+                            <div class="meal-content">Pork bowl</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Dinner</div>
+                            <div class="meal-content">Chicken Marbella, Basmati rice, Steamed green beans</div>
+                        </div>
+                    </div>
+
+                    <div class="day-column">
+                        <div class="day-header">SAT</div>
+                        <div class="meal-section">
+                            <div class="meal-label">Breakfast</div>
+                            <div class="meal-content">Bagel<br>Breakfast shake</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Lunch</div>
+                            <div class="meal-content">Turkey pasta bake</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Dinner</div>
+                            <div class="meal-content">Eating out</div>
+                        </div>
+                    </div>
+
+                    <div class="day-column">
+                        <div class="day-header">SUN</div>
+                        <div class="meal-section">
+                            <div class="meal-label">Breakfast</div>
+                            <div class="meal-content">Bagel<br>Protein pancakes + optional turkey bacon</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Lunch</div>
+                            <div class="meal-content">At home</div>
+                        </div>
+                        <div class="meal-section">
+                            <div class="meal-label">Dinner</div>
+                            <div class="meal-content">Your choice (or leftovers)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="snacks-note">
+                    <strong>Snacks (rotate throughout day):</strong>
+                    <ul>
+                        <li>String cheese + apple slices</li>
+                        <li>Beef jerky + small handful mixed nuts</li>
+                        <li>Pretzels with hummus</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- SHOPPING TAB -->
+            <div id="week4-shopping" class="content-section">
+                <h2>Week 4 Shopping List</h2>
+
+                <div class="grocery-store">
+                    <h3>WINCO</h3>
+                    
+                    <h4>Proteins</h4>
+                    <table class="shopping-table">
+                        <thead>
+                            <tr>
+                                <th class="checkbox-cell"></th>
+                                <th class="item-cell">Item</th>
+                                <th class="amount-cell">Amount</th>
+                                <th class="price-cell">Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Ground turkey, lean (for pasta bake)</td>
+                                <td class="amount-cell">3 lbs</td>
+                                <td class="price-cell">$9.55</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Pork roast, lean cut (for lunch bowls)</td>
+                                <td class="amount-cell">4-5 lbs</td>
+                                <td class="price-cell">$10-15</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Chicken thighs, bone-in (for Marbella), ORGANIC</td>
+                                <td class="amount-cell">5 lbs</td>
+                                <td class="price-cell">$12-18</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>Dairy</h4>
+                    <table class="shopping-table">
+                        <thead>
+                            <tr>
+                                <th class="checkbox-cell"></th>
+                                <th class="item-cell">Item</th>
+                                <th class="amount-cell">Amount</th>
+                                <th class="price-cell">Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Greek yogurt</td>
+                                <td class="amount-cell">2 large containers</td>
+                                <td class="price-cell">$6</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">String cheese</td>
+                                <td class="amount-cell">1 box</td>
+                                <td class="price-cell">$4</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Veggie cream cheese</td>
+                                <td class="amount-cell">1 tub</td>
+                                <td class="price-cell">$3</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Skim milk, ORGANIC</td>
+                                <td class="amount-cell">1 gallon</td>
+                                <td class="price-cell">$5-6</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Eggs, ORGANIC</td>
+                                <td class="amount-cell">2 dozen</td>
+                                <td class="price-cell">$8-10</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Butter</td>
+                                <td class="amount-cell">1 stick (if needed)</td>
+                                <td class="price-cell">$3</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>Produce</h4>
+                    <table class="shopping-table">
+                        <thead>
+                            <tr>
+                                <th class="checkbox-cell"></th>
+                                <th class="item-cell">Item</th>
+                                <th class="amount-cell">Amount</th>
+                                <th class="price-cell">Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">White onion</td>
+                                <td class="amount-cell">2 medium (~1.5 lbs)</td>
+                                <td class="price-cell">$0.72</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Fresh garlic</td>
+                                <td class="amount-cell">2 bulbs</td>
+                                <td class="price-cell">$2</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Green beans</td>
+                                <td class="amount-cell">2 lbs</td>
+                                <td class="price-cell">$3.36</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Broccoli</td>
+                                <td class="amount-cell">2 heads (~2 lbs)</td>
+                                <td class="price-cell">$3.94</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Fresh oregano</td>
+                                <td class="amount-cell">1 bunch</td>
+                                <td class="price-cell">$2</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Fresh parsley</td>
+                                <td class="amount-cell">1 bunch</td>
+                                <td class="price-cell">$2</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Lemon</td>
+                                <td class="amount-cell">3</td>
+                                <td class="price-cell">$2</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Apples</td>
+                                <td class="amount-cell">6-8 (~2.5 lbs)</td>
+                                <td class="price-cell">$3.20</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Bananas</td>
+                                <td class="amount-cell">7 (~2.5 lbs)</td>
+                                <td class="price-cell">$0.70</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>Frozen</h4>
+                    <table class="shopping-table">
+                        <thead>
+                            <tr>
+                                <th class="checkbox-cell"></th>
+                                <th class="item-cell">Item</th>
+                                <th class="amount-cell">Amount</th>
+                                <th class="price-cell">Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Mixed berries</td>
+                                <td class="amount-cell">2 bags</td>
+                                <td class="price-cell">$6</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Mixed vegetables (for lunch bowls)</td>
+                                <td class="amount-cell">3 bags</td>
+                                <td class="price-cell">$5</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>Bread/Bakery</h4>
+                    <table class="shopping-table">
+                        <thead>
+                            <tr>
+                                <th class="checkbox-cell"></th>
+                                <th class="item-cell">Item</th>
+                                <th class="amount-cell">Amount</th>
+                                <th class="price-cell">Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Bubba's whole wheat bagels</td>
+                                <td class="amount-cell">1 pack (6 count)</td>
+                                <td class="price-cell">$2.08</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4>Pantry/Bulk</h4>
+                    <table class="shopping-table">
+                        <thead>
+                            <tr>
+                                <th class="checkbox-cell"></th>
+                                <th class="item-cell">Item</th>
+                                <th class="amount-cell">Amount</th>
+                                <th class="price-cell">Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Basmati rice (for Marbella + lunch bowls)</td>
+                                <td class="amount-cell">~5 lbs bulk</td>
+                                <td class="price-cell">$5.50</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Couscous</td>
+                                <td class="amount-cell">1 box</td>
+                                <td class="price-cell">$3</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Penne pasta (for turkey pasta bake)</td>
+                                <td class="amount-cell">2 lbs bulk</td>
+                                <td class="price-cell">$2.52</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Granola</td>
+                                <td class="amount-cell">bulk (~1 lb)</td>
+                                <td class="price-cell">$3</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Pitted prunes</td>
+                                <td class="amount-cell">1 container</td>
+                                <td class="price-cell">$4</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Capers</td>
+                                <td class="amount-cell">1 jar</td>
+                                <td class="price-cell">$3</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Green olives (Castelvetrano or similar)</td>
+                                <td class="amount-cell">1 jar</td>
+                                <td class="price-cell">$4</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">White wine (dry, for Marbella)</td>
+                                <td class="amount-cell">1 bottle</td>
+                                <td class="price-cell">$8-10</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Red wine vinegar</td>
+                                <td class="amount-cell">1 bottle (if needed)</td>
+                                <td class="price-cell">$3</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Pasta sauce (base, for turkey pasta bake)</td>
+                                <td class="amount-cell">2 jars</td>
+                                <td class="price-cell">$5.96</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Canned crushed tomatoes (for turkey pasta bake)</td>
+                                <td class="amount-cell">2 cans</td>
+                                <td class="price-cell">$2.96</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Tomato paste (for turkey pasta bake)</td>
+                                <td class="amount-cell">2 small cans</td>
+                                <td class="price-cell">$1.52</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Pretzels</td>
+                                <td class="amount-cell">bulk (~1 lb)</td>
+                                <td class="price-cell">$1.98</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Mixed nuts</td>
+                                <td class="amount-cell">bulk</td>
+                                <td class="price-cell">$4</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Hummus</td>
+                                <td class="amount-cell">1 container</td>
+                                <td class="price-cell">$2.98</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Protein pancake mix</td>
+                                <td class="amount-cell">1 box (Kodiak or similar)</td>
+                                <td class="price-cell">$5</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Maple syrup</td>
+                                <td class="amount-cell">1 bottle (if needed)</td>
+                                <td class="price-cell">$6</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">PB2 powder</td>
+                                <td class="amount-cell">bulk (if needed)</td>
+                                <td class="price-cell">$3</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Fresh-ground peanut butter</td>
+                                <td class="amount-cell">bulk (~1 lb)</td>
+                                <td class="price-cell">$2.18</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Sugar-free BBQ sauce</td>
+                                <td class="amount-cell">1 bottle (if needed)</td>
+                                <td class="price-cell">$3</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Sriracha</td>
+                                <td class="amount-cell">1 bottle (if needed)</td>
+                                <td class="price-cell">$3</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="total">WINCO SUBTOTAL: ~$135</div>
+                </div>
+
+                <div class="grocery-store">
+                    <h3>COSTCO</h3>
+                    <table class="shopping-table">
+                        <thead>
+                            <tr>
+                                <th class="checkbox-cell"></th>
+                                <th class="item-cell">Item</th>
+                                <th class="amount-cell">Amount</th>
+                                <th class="price-cell">Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Ahi Tuna steaks (sashimi grade)</td>
+                                <td class="amount-cell">~2 lbs</td>
+                                <td class="price-cell">$20-30</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Turkey bacon (optional)</td>
+                                <td class="amount-cell">1 package</td>
+                                <td class="price-cell">$8-10</td>
+                            </tr>
+                            <tr>
+                                <td class="checkbox-cell"><input type="checkbox"></td>
+                                <td class="item-cell">Beef jerky</td>
+                                <td class="amount-cell">1 bag (if needed)</td>
+                                <td class="price-cell">$12-15</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="total">COSTCO SUBTOTAL: $40-55</div>
+                </div>
+
+                <div class="total">WEEK 4 TOTAL: ~$185</div>
+            </div>
+
+            <!-- PREP TAB -->
+            <div id="week4-prep" class="content-section">
+                <h2>Week 4 Prep Instructions</h2>
+                <p class="note">Total prep time: ~5-6 hours</p>
+
+                <h3>Morning (9am-12pm)</h3>
+                <div class="prep-step">1. Start slow cooker pork roast for lunch bowls (4 hours on low)</div>
+                <div class="prep-step">2. Make turkey pasta sauce - brown ground turkey, build sauce with base jars + crushed tomatoes + paste + spices + brown sugar</div>
+                <div class="prep-step">3. Cook pasta for turkey pasta bake</div>
+                <div class="prep-step">4. Marinate chicken thighs for Marbella - combine olive oil, oregano, bay leaves, garlic, prunes, olives, capers, brown sugar, white wine in large container, add thighs, refrigerate overnight</div>
+                <div class="prep-step">5. Cook basmati rice - large batch for lunch bowls (Mon/Wed/Fri)</div>
+
+                <h3>Afternoon (1pm-3pm)</h3>
+                <div class="prep-step">6. Cook couscous - batch for Tue/Thu dinners</div>
+                <div class="prep-step">7. Prep green beans - trim ends, store in container</div>
+                <div class="prep-step">8. Prep broccoli - cut into florets, store in container</div>
+                <div class="prep-step">9. Wash asparagus - trim ends, store in container</div>
+                <div class="prep-step">10. Portion mixed veggies into bags for lunch bowls</div>
+                <div class="prep-step">11. Make breakfast shake prep - portion frozen berries into individual bags</div>
+                <div class="prep-step">12. Check pantry - make sure you have coconut oil, salt, pepper, lemon juice</div>
+
+                <h3>Final Hour (3pm-4pm)</h3>
+                <div class="prep-step">13. Shred pork once cool (for lunches Mon/Wed/Fri), store in bulk container</div>
+                <div class="prep-step">14. Assemble turkey pasta bake portions for lunches (Tue/Thu/Sat)</div>
+                <div class="prep-step">15. Slice vegetables for snacks (apples into container with lemon water)</div>
+                <div class="prep-step">16. Verify ingredients for Marbella are ready (thighs should be marinating)</div>
+                <div class="prep-step">17. Store everything in bulk glass/stainless containers</div>
+
+                <h3>Cooking Notes</h3>
+                <div class="note">
+                    <strong>Chicken Marbella (Mon/Wed/Fri):</strong><br>
+                    • Night before first serving (Sunday): Marinate thighs overnight<br>
+                    • Monday: Bake at 350°F for 45-60 min, baste occasionally<br>
+                    • Reheating: Microwave portions with sauce, serve over rice with steamed green beans
+                </div>
+
+                <div class="note">
+                    <strong>Ahi Tuna (Tue/Thu):</strong><br>
+                    • Day of: Let steaks come to room temp (15 min)<br>
+                    • Cooking: Heat skillet with coconut oil over high heat, sear 1-2 min per side for rare/medium-rare<br>
+                    • Serving: Slice and serve over couscous with steamed broccoli
+                </div>
+
+                <h3>Storage Notes</h3>
+                <ul>
+                    <li>Keep proteins, rice, couscous, veggies in separate bulk containers</li>
+                    <li>Shredded pork for lunch bowls stores in bulk container</li>
+                    <li>Turkey pasta bake portions well and reheats easily</li>
+                    <li>Chicken Marbella stores well with sauce - keeps meat moist</li>
+                    <li>Ahi tuna is best cooked fresh (doesn't reheat well)</li>
+                    <li>Portion lunches every 2-3 days (both eating the same meals)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentWeek = 1;
+        let currentTab = 'meals'; // Track current tab globally
+
+        function showWeek(weekNum) {
+            // Hide all weeks
+            document.querySelectorAll('.week-content').forEach(week => {
+                week.style.display = 'none';
+            });
+            
+            // Show selected week
+            document.getElementById('week' + weekNum).style.display = 'block';
+            currentWeek = weekNum;
+            
+            // Update week buttons
+            document.querySelectorAll('.week-btn').forEach((btn, index) => {
+                btn.classList.toggle('active', index + 1 === weekNum);
+            });
+            
+            // Keep the same tab active
+            showTab(currentTab);
+        }
+
+        function showTab(tabName) {
+            currentTab = tabName; // Remember which tab is active
+            const weekId = 'week' + currentWeek;
+            
+            // Hide all tabs for current week
+            document.querySelectorAll('#' + weekId + ' .content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(weekId + '-' + tabName).classList.add('active');
+            
+            // Update tab buttons for current week only
+            document.querySelectorAll('#' + weekId + ' .tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.toLowerCase() === tabName) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
